@@ -85,5 +85,5 @@ smallest depth with a leaf for every class; it agrees with the RF on 89 % of tes
 features (|r| ≥ 0.8) are skipped, because the method assumes features can be varied independently.
 
 **D21. Checks.** The SHAP ranking is recomputed with a different sample and with an RF trained with
-another seed. As a second method, we compare the features the surrogate tree uses with the SHAP
+another seed. The top features of each confused pair are also recomputed with that RF, on the same windows. As a second method, we compare the features the surrogate tree uses with the SHAP
 ranking.

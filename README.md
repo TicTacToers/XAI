@@ -40,7 +40,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/00_foundation.ipyn
 
 ## Run time
 Measured locally with 2 CPU threads: notebook 00 takes 134 s from an empty cache, and notebook 01
-takes 105 s after notebook 00 has run. Colab's free CPU is slower. With the cache in place, a re-run
+takes 139 s after notebook 00 has run. Colab's free CPU is slower. With the cache in place, a re-run
 takes seconds.
 
 `data/` and `cache/` are created on the first run and are not in the repository. Delete `cache/` to
