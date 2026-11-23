@@ -22,6 +22,7 @@ Cross-validation of the main model on the train subjects (GroupKFold, 5 folds): 
 |---|---|---|
 | Data, features, models | `notebooks/00_foundation.ipynb` | 1–2 |
 | Q1 | `notebooks/01_q1.ipynb` | 3–8 |
+| Q3 | `notebooks/03_q3.ipynb` | Q3.1–Q3.4 (to be renumbered) |
 
 ## Run in Google Colab
 Open a notebook in Colab and choose *Runtime → Run all*. The notebook downloads the data, installs
