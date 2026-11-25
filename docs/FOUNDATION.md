@@ -77,3 +77,25 @@ set; takes about 3 s for the main random forest.
 
 The other Q1 helpers (`tree_shap`, `group_shap`, `shap_importance`, `surrogate_tree`, `h_statistic`,
 `ale`) are documented in their docstrings in `src/explain.py`.
+
+## Q2 helpers (wrong predictions, counterfactuals, plausibility)
+```python
+from src import q2
+
+errors = q2.misclassified(model, F, y, subject)                 # one row per wrong window: row, true, pred, ...
+cases  = q2.pick_cases(errors, true, pred)                      # most confident, typical, closest call
+scale  = q2.mad_scale(F_train[np.isin(y_train, [true, pred])])  # MAD per feature, for the MAD-L1 distance
+donors = q2.donor_pool(model, F_train, y_train, true)           # real train windows the model assigns to `true`
+cf     = q2.counterfactual(model, F.iloc[row], true, donors, scale, k_donors=2)
+checks = q2.check_plausibility(F.iloc[row], cf["x_cf"], F_train[y_train == true], q2.fit_limits(F_train), scale)
+rot    = q2.rotation_counterfactual(model, X[row], true, lambda X: make_features(X)[F.columns])
+res    = q2.analyse_pair(model, F_train, y_train, F, y, subject, true, pred, X_raw=X,
+                         featurize=lambda X: make_features(X)[F.columns])   # all of the above for one confusion
+```
+- `cf` is a dict: `found`, `x_cf`, `changes` (feature, from, to, delta, delta_in_mad), `distance`,
+  `n_changed`, `nun_distance` (MAD-L1 distance to the nearest unlike neighbour).
+- For sensitivity checks, `counterfactual` takes `seed` and `donor_frac` (a random share of the donors)
+  and `margin` (0 = just across the decision boundary; larger = a more robust flip).
+- Call `model.set_params(n_jobs=1)` first: the search makes many small predict calls and is about
+  4 times faster with one thread.
+- `q2.RULES` lists the plausibility rules; `q2.physical_rules_table(F)` checks a whole feature table.
