@@ -23,6 +23,7 @@ Cross-validation of the main model on the train subjects (GroupKFold, 5 folds): 
 | Data, features, models | `notebooks/00_foundation.ipynb` | 1–2 |
 | Q1 | `notebooks/01_q1.ipynb` | 3–8 |
 | Q2 | `notebooks/02_q2.ipynb` | 9, 10 |
+| Q2 check | `notebooks/02b_q2_check.ipynb` | 11, 12 |
 | Q3 | `notebooks/03_q3.ipynb` | Q3.1–Q3.4 (to be renumbered) |
 
 ## Run in Google Colab
