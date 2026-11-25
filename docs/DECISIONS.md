@@ -88,6 +88,61 @@ features (|r| ≥ 0.8) are skipped, because the method assumes features can be v
 another seed. The top features of each confused pair are also recomputed with that RF, on the same windows. As a second method, we compare the features the surrogate tree uses with the SHAP
 ranking.
 
+## Q2: why are windows misclassified, what is the smallest change that corrects them, is it plausible?
+
+**D22. Which windows.** All test windows of the most frequent confusion, counted by direction
+(true → predicted). Three windows are shown in detail and are picked by rule, not by eye: the most
+confident mistake, the median and the closest call of P(predicted) − P(true). The next three
+confusions get a seeded sample of 15 windows each to limit the run time.
+
+**D23. Local explanation.** TreeSHAP as in D16, on all wrong windows of the confusion, read per
+signal group (D15). Single features are near-copies of each other (mean, histogram modes, min and
+max of `total_acc_y` and `gravity_y`), so single-feature SHAP values are small and unstable.
+
+**D24. Distance.** MAD-L1 as in Lecture 5 (Wachter et al., 2017): sum over features of
+|change| / MAD. The MAD is taken over the train windows of the two classes of the confusion, not
+over all six: the walking windows would inflate the MAD of the movement features, and a change that
+is large for a resting window would then look almost free. A feature with MAD = 0 gets its mean
+absolute deviation, as in the lecture.
+
+**D25. Counterfactual search.** A random forest has no gradients, so Wachter's loss cannot be
+minimised by gradient descent. We start from the nearest unlike neighbours (real train windows of
+the true class that the forest also assigns to it), move features of the wrong window towards the
+neighbour (the cheapest single-feature flip if one exists, otherwise the feature that raises the
+margin of the true class the most), then shrink the changes as far as the prediction stays flipped.
+The target is the true class; a counterfactual is valid when the true class has the largest
+probability (margin 0, so it lies just across the decision boundary). The search is deterministic
+and every result is checked with the model. It is a heuristic: the true minimum can be smaller.
+
+**D26. Two neighbours per window.** `K_DONORS = 2`. On 20 windows, three neighbours gave the same
+median distance at 1.7 times the run time.
+
+**D27. Plausibility rules.** Nine relations that follow from the feature definitions
+(`src/q2.py`, `RULES`), for example min ≤ mean ≤ max, energy = mean² + std² and
+total_acc = body_acc + gravity. All 10,299 real windows pass them (`tests/test_q2.py`), so a
+counterfactual that breaks one cannot come from any signal. Three data-based checks are reported
+separately: the length of the mean gravity vector, the 0.5 to 99.5 % range of the true class, and
+the distance to the nearest real window. Passing all of them does not prove that a vector is
+realistic, and the catch22 features other than the histogram modes have no rule.
+
+**D28. Second counterfactual in the raw signal.** We rotate the 9 raw signals as if the phone were
+mounted at a different angle and recompute all 489 features. A rotated recording is a real signal,
+so it passes D27 by construction, and it is something a person can actually do, unlike setting one
+feature. Search: the phone's three axes, both directions, up to 20° (2° grid, then 0.25° steps); if
+nothing flips, 13 axes up to 45°. This is the second method for Q2; counterfactuals across seeds
+and LIME vs SHAP on the same windows follow in the Q2 check.
+
+**D29. What counts as a small tilt.** Angles between gravity directions (mean gravity vector of a
+window): within one subject and activity, between the two activities within a subject, and between
+subjects. Train subjects only.
+
+**D30. Run time and caching.** Q2 makes many small predict calls, so the forest runs with
+`n_jobs=1` during the notebook (about 4 times faster for these calls) and is reset at the end.
+Results are cached as `cache/q2_*.joblib` (D12 applies).
+
+**D31. Answer text.** The last code cell builds the four-part answer from the computed numbers and
+writes it to `docs/Q2_ANSWER.md`, so text and code cannot drift apart.
+
 ## Q3: do our features and the 561 provided features rely on the same information?
 
 **D32. Models.** `rf_main` (our 489 features) vs `rf_provided` (561 features), the same random forest (D9), on the
