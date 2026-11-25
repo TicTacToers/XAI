@@ -165,3 +165,26 @@ only-group, with 100-tree forests as in the tuning (D8), to save time.
 
 **D36. Redundancy demo.** Four near-identical x-tilt features per feature set, shuffled one at a time vs together,
 show why single-feature importances can't be compared between the sets.
+
+## Q2 check: are the counterfactuals stable, and does LIME agree with SHAP?
+
+**D37. Sample.** A1, A2 and B use 30 of the wrong windows: the three Q2 cases (D22) plus 27 drawn with seed 42,
+because LIME and the counterfactual searches make many small predict calls. A3 tests all Q2 counterfactuals.
+
+**D38. Counterfactuals across seeds (A1).** `q2.counterfactual` with a random half of the donors (`donor_frac=0.5`),
+seeds 1 to 3, otherwise as in D25 and D26. Compared with the Q2 counterfactual by distance, number of changed
+features, mechanism (the largest change is a level feature of `total_acc_y` or `gravity_y`) and the Jaccard overlap of
+the changed features and signals.
+
+**D39. Robust flip (A2).** `margin=0.2`: the true class must beat every other class by 0.2 instead of 0 (D25), so the
+counterfactual does not sit exactly on the decision boundary.
+
+**D40. Transfer to another forest (A3).** A forest with the same settings and seed 43 (D11). We count how many
+counterfactuals of the seed-42 forest also make it predict the true class.
+
+**D41. LIME (B).** lime 0.2.0.1 `LimeTabularExplainer` with its defaults (quartile discretisation, 5,000
+perturbations, kernel width 0.75 · √489), all 489 features, target P(STANDING), seeds 1 and 2; installed with
+`--no-deps` like shap (D13). Compared per window with the Q2 TreeSHAP values: top-10 features, Spearman ρ over the
+15 signals (D15) and the direction of the orientation group. LIME against LIME with the other seed gives LIME's own
+noise level.
+
