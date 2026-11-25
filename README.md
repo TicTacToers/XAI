@@ -22,6 +22,7 @@ Cross-validation of the main model on the train subjects (GroupKFold, 5 folds): 
 |---|---|---|
 | Data, features, models | `notebooks/00_foundation.ipynb` | 1–2 |
 | Q1 | `notebooks/01_q1.ipynb` | 3–8 |
+| Q2 | `notebooks/02_q2.ipynb` | 9, 10 |
 
 ## Run in Google Colab
 Open a notebook in Colab and choose *Runtime → Run all*. The notebook downloads the data, installs
@@ -40,7 +41,8 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/00_foundation.ipyn
 
 ## Run time
 Measured locally with 2 CPU threads: notebook 00 takes 134 s from an empty cache, and notebook 01
-takes 139 s after notebook 00 has run. Colab's free CPU is slower. With the cache in place, a re-run
+takes 139 s after notebook 00 has run. Notebook 02 takes about 115 s after notebook 00 has run
+(measured on a Linux machine with 2 CPU threads). Colab's free CPU is slower. With the cache in place, a re-run
 takes seconds.
 
 `data/` and `cache/` are created on the first run and are not in the repository. Delete `cache/` to
