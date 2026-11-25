@@ -142,3 +142,26 @@ Results are cached as `cache/q2_*.joblib` (D12 applies).
 
 **D31. Answer text.** The last code cell builds the four-part answer from the computed numbers and
 writes it to `docs/Q2_ANSWER.md`, so text and code cannot drift apart.
+
+## Q3: do our features and the 561 provided features rely on the same information?
+
+**D32. Models.** `rf_main` (our 489 features) vs `rf_provided` (561 features), the same random forest (D9), on the
+same test windows. Differences come from the features only.
+
+**D33. Common groups.** The two feature sets share no names, so both are mapped to 3 physical groups by source
+signal: orientation (ours: `gravity_*`, `total_acc_x/y/z`, as in D15; 561: `tGravityAcc*`, `tGravityAccMag*`,
+`angle(…)`), movement (ours: `body_acc_*`, `body_acc_mag`, `total_acc_mag`; 561: all other accelerometer
+features) and rotation (everything from the gyroscope). `total_acc_mag` goes to movement because a magnitude does
+not depend on orientation.
+
+**D34. Main method.** The team's `grouped_importance` (grouped SHAP, D14) on the same 300 stratified test
+windows as Q1. Both models output probabilities for the same classes, so their SHAP values are on the same scale;
+we also report each group's share of the model's total.
+
+**D35. Checks.** (1) Grouped permutation importance: all columns of a group shuffled with one shared permutation,
+all test windows, 10 shuffles, drop in accuracy and per-class recall. (2) Both forests retrained with seed 43 and a
+new SHAP sample. (3) Our `total_acc_x/y/z` and `total_acc_mag` as separate groups. (4) Drop-group-and-retrain and
+only-group, with 100-tree forests as in the tuning (D8), to save time.
+
+**D36. Redundancy demo.** Four near-identical x-tilt features per feature set, shuffled one at a time vs together,
+show why single-feature importances can't be compared between the sets.
