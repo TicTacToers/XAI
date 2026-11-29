@@ -5,8 +5,9 @@
 0.94 or higher). What sets the 8 hardest people apart
 (27% of the windows, 61% of the errors)
 is their data, not the model's reasoning. The 5 with sitting/standing mix-ups mostly sit and stand with
-closer phone tilts (median 12° apart vs 22° for the other people), so the tilt rule the
-model uses for everyone separates their postures poorly; the 3 with walking mix-ups have walking
+closer phone tilts (median 12° apart vs 22° for the other people), and the posture that goes
+wrong usually lies near or past the halfway point between other people's typical sitting and standing tilts, so the
+tilt rule the model uses for everyone separates their postures poorly; the 3 with walking mix-ups have walking
 measurements far from other people's (up to 5.8 standard deviations).
 
 **Evidence.**
@@ -18,7 +19,10 @@ measurements far from other people's (up to 5.8 standard deviations).
   median 0.981 (range 0.941–1.000); ρ vs accuracy
   across people 0.30.
 - *Posture mix-ups (Fig. E4, Tables E4–E5):* the smaller a person's sit–stand tilt gap, the more of their sitting and
-  standing windows are wrong (Spearman -0.66, 30 people). In their wrong windows the orientation group pushes
+  standing windows are wrong (Spearman -0.66, 30 people). Compared with the other 29 people's typical tilts,
+  the posture that goes wrong more often lies 2.8° (median) closer to its own posture than to the
+  other one, vs 15.2° for the other people's postures (0 = halfway; Table E4b); a posture's margin and
+  its error rate: Spearman -0.71 (30 people × 2 postures). In their wrong windows the orientation group pushes
   away from the true class (median SHAP on P(true) -0.090, vs
   +0.446 in their correct windows).
 - *Walking mix-ups (Fig. E5, Table E6):* subject 14 (WALK->UP): `total_acc_y__bp_0_1hz` shifted +5.8 SD, position 3.19; subject 6 (UP->DOWN): `body_acc_mag__centroid_freq` shifted +2.1 SD, position 0.60; subject 18 (DOWN->UP): `total_acc_mag__embedding_dist` shifted +3.0 SD, position 1.35.
@@ -40,7 +44,10 @@ measurements far from other people's (up to 5.8 standard deviations).
 - *Sibling forests:* the cross-validation explains 5 forests built with the recipe of `rf_main`, not `rf_main` itself
   (F1 shows they agree on the 9 test subjects).
 - *Small groups, not a rule:* 8 hard people, 5 and 3 per kind. The worst-quarter cut is arbitrary (subjects 9 and 2
-  lie just above it), the tilt gap is a tendency (subject 25 is
-  posture-hard with a gap of 21°), and per-person profiles rest on
-  60 windows each.
+  lie just above it), and per-person profiles rest on 60 windows each.
+- *Tilt is a tendency, not a rule:* subject 25 is posture-hard with a
+  normal gap of 21° (explained by the margin: their standing lies near
+  the halfway point); subject 16's worse posture still has a margin of 9.4°, and
+  subjects [16, 17, 21] have a posture closer
+  to the other posture's typical tilt yet under 15 % of its windows wrong. The forest uses more than the average tilt.
 - *Correlated features:* as in Q1, read signal groups, not single features.
