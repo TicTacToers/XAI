@@ -63,8 +63,7 @@ versions we tested locally; the notebooks print the versions they actually use.
 
 ## Q1: which features separate the activities, and why are some confused?
 
-**D14. Methods.** Only methods from the course: SHAP, ALE, a decision tree as a surrogate, and the
-H-statistic. The shared team function `grouped_importance` computes grouped SHAP importance.
+**D14. Methods.** One main method from the course, SHAP, and one check (D21). The shared team function `grouped_importance` computes grouped SHAP importance.
 
 **D15. Signal groups.** SHAP values are summed per signal (15 groups), plus an extra `orientation`
 group: all gravity and total_acc x/y/z columns. They carry the same orientation information, so on
@@ -75,18 +74,12 @@ windows. For the confused pairs we use all test windows of the two classes.
 
 **D17. Confused pairs.** The three class pairs with the most test errors, counting both directions.
 
-**D18. ALE instead of PDP.** The features are strongly correlated, and ALE handles that better.
-20 bins, all test windows.
+**D18–D20. Removed.** ALE, the surrogate tree and the H-statistic are no longer part of Q1: its answer doesn't
+need them. The numbers are not reused, so references to other decisions stay valid.
 
-**D19. Surrogate tree.** A decision tree trained to copy the RF's predictions. Depth 4 is the
-smallest depth with a leaf for every class; it agrees with the RF on 89 % of test windows.
-
-**D20. H-statistic.** Measured for 5 features per confused pair on 300 windows. Strongly correlated
-features (|r| ≥ 0.8) are skipped, because the method assumes features can be varied independently.
-
-**D21. Checks.** The SHAP ranking is recomputed with a different sample and with an RF trained with
-another seed. The top features of each confused pair are also recomputed with that RF, on the same windows. As a second method, we compare the features the surrogate tree uses with the SHAP
-ranking.
+**D21. Check.** One sensitivity test for both parts of the question: the forest is retrained with seed 43 and the
+SHAP analysis is repeated on the same windows, for the signal groups and for the top features of each confused pair.
+It tests whether the explanation is stable, not whether SHAP is right.
 
 ## Q2: why are windows misclassified, what is the smallest change that corrects them, is it plausible?
 

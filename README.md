@@ -21,7 +21,7 @@ Cross-validation of the main model on the train subjects (GroupKFold, 5 folds): 
 | Part | Notebook | Figures |
 |---|---|---|
 | Data, features, models | `notebooks/00_foundation.ipynb` | 1–2 |
-| Q1 | `notebooks/01_q1.ipynb` | 3–8 |
+| Q1 | `notebooks/01_q1.ipynb` | 3–5 |
 | Q2 | `notebooks/02_q2.ipynb` | 9, 10 |
 | Q2 check | `notebooks/02b_q2_check.ipynb` | 11, 12 |
 | Q3 | `notebooks/03_q3.ipynb` | Q3.1–Q3.4 (to be renumbered) |
@@ -43,7 +43,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/00_foundation.ipyn
 
 ## Run time
 Measured locally with 2 CPU threads: notebook 00 takes 134 s from an empty cache, and notebook 01
-takes 139 s after notebook 00 has run. Notebook 02 takes about 115 s after notebook 00 has run
+takes 94 s after notebook 00 has run. Notebook 02 takes about 115 s after notebook 00 has run
 (measured on a Linux machine with 2 CPU threads). Colab's free CPU is slower. With the cache in place, a re-run
 takes seconds.
 
