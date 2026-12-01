@@ -11,15 +11,15 @@ but done physically, as a tilt of the phone, it is possible: a rotation of 3.1°
 predictions, which is small next to the 12° by which one person's SITTING windows vary.
 
 **Evidence.**
-- *Explanation (Fig. 10a, Tables 6 and 7):* TreeSHAP on P(STANDING) for all 94 wrong windows; base value
+- *Explanation (Fig. Q2.2a, Tables Q2.2 and Q2.3):* TreeSHAP on P(STANDING) for all 94 wrong windows; base value
   0.19, mean prediction 0.66. The `orientation` group (gravity and total_acc axes)
   contributes +0.30 on average; the top single features are `total_acc_y__mode_5`, `gravity_y__min` and `gravity_y__mode_5`.
-- *Smallest change (Fig. 10b, Table 8):* counterfactuals towards the true class, found for 94 of 94
+- *Smallest change (Fig. Q2.2b, Table Q2.4):* counterfactuals towards the true class, found for 94 of 94
   windows and verified with the model; median MAD-L1 distance 2.04 (quartiles 0.89 to 4.15),
   3 features changed (quartiles 2 to 4); the whole nearest unlike neighbour is
   692 MAD away and differs in all 489 features. In 78 of 94 windows the largest
   change is a level feature (mean, histogram mode, min or max) of `total_acc_y` or `gravity_y`.
-- *Plausibility (Table 9):* 87 of 94 counterfactuals break at least one rule that every real signal obeys;
+- *Plausibility (Table Q2.5):* 87 of 94 counterfactuals break at least one rule that every real signal obeys;
   6 pass every check. Most often broken:
   `histogram mode inside min..max` (68), `min <= mean <= max` (59), `energy = mean^2 + std^2` (54).
 - *Settings:* SHAP: shap 0.49.1 `TreeExplainer`, tree_path_dependent (reference = the training data stored in
@@ -31,16 +31,16 @@ predictions, which is small next to the 12° by which one person's SITTING windo
   distance to the nearest real SITTING window).
 
 **Check.**
-- *Second method, in the raw signal (Fig. 10c, 10d):* rotating the 9 recorded signals as if the phone were mounted
+- *Second method, in the raw signal (Fig. Q2.2c, Q2.2d):* rotating the 9 recorded signals as if the phone were mounted
   differently, recomputing the 489 features and predicting again corrects 94 of 94 windows (79 about a
   single phone axis within 20°), with a median rotation of 3.1° (quartiles 1.6° to
   4.9°), mostly about axis (0, 0, 1) (76 of 94). Both methods point
   to the same mechanism: these rotations shift gravity on the y axis by +0.05 g (median) while moving
   all features together; the feature counterfactual shifts the few features it edits by +0.10 g, a tilt of about 5.5°.
-- *Is a tilt that small plausible (Table 10)?* Among the 21 train subjects, one subject's SITTING windows lie
+- *Is a tilt that small plausible (Table Q2.6)?* Among the 21 train subjects, one subject's SITTING windows lie
   12° from that subject's own mean direction, SITTING and STANDING differ by 22° within a subject and
   subjects differ by 10° from each other (medians).
-- *Other confusions (Table 11):* STANDING → SITTING: median 4 features, 15 of 15 corrected by rotation; WALKING_DOWNSTAIRS → WALKING: median 2 features, 10 of 15 corrected by rotation; WALKING_DOWNSTAIRS → WALKING_UPSTAIRS: median 5 features, 15 of 15 corrected by rotation.
+- *Other confusions (Table Q2.7):* STANDING → SITTING: median 4 features, 15 of 15 corrected by rotation; WALKING_DOWNSTAIRS → WALKING: median 2 features, 10 of 15 corrected by rotation; WALKING_DOWNSTAIRS → WALKING_UPSTAIRS: median 5 features, 15 of 15 corrected by rotation.
 
 **Caveat.**
 - *Model, not people:* a counterfactual says what would change the prediction of this forest. It does not say that

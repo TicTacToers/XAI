@@ -7,18 +7,18 @@ when sensor values look alike: similar tilt (sitting/standing) or less varied mo
 
 ### What separates them?
 
-![Fig. 4: heatmap of the average SHAP contribution of each signal group to each activity](../figures/fig04_shap_class_by_signal.png)
+![Fig. Q1.2: heatmap of the average SHAP contribution of each signal group to each activity](../figures/figQ1_2_shap_class_by_signal.png)
 
-*Fig. 4 · Darker = larger contribution (size, not direction)*
+*Fig. Q1.2 · Darker = larger contribution (size, not direction)*
 
 - **Still:** orientation 0.131–0.262 (walking activities: 0.055–0.083)
 - **Walking activities:** movement + rotation
 
 ### Why are some confused?
 
-![Fig. 5: distributions of the top three features for the three most-confused pairs of activities](../figures/fig05_confused_pairs.png)
+![Fig. Q1.3: distributions of the top three features for the three most-confused pairs of activities](../figures/figQ1_3_confused_pairs.png)
 
-*Fig. 5 · Shapes = true class; circles = mix-ups*
+*Fig. Q1.3 · Shapes = true class; circles = mix-ups*
 
 - **Sitting → standing:** 78 of 93 errors within standing's range
 - **Downstairs → walking / upstairs:** less variation in movement
@@ -30,7 +30,7 @@ when sensor values look alike: similar tilt (sitting/standing) or less varied mo
 - **Limit:** similar features share SHAP credit; not causal
 
 <sub>TreeSHAP (shap 0.49.1, tree_path_dependent; reference: training data in the trees) · class probabilities ·
-random forest, 500 trees, seed 42 · Fig. 4: 300 stratified test windows, grouped mean |SHAP| · Fig. 5: all test windows
+random forest, 500 trees, seed 42 · Fig. Q1.2: 300 stratified test windows, grouped mean |SHAP| · Fig. Q1.3: all test windows
 per pair, mean |SHAP(A) − SHAP(B)|</sub>
 
 ---
@@ -48,9 +48,9 @@ stable, we trained the forest again with a different random seed and repeated th
 
 1. **The question:** "We wanted to know which signals the model uses to tell the activities apart, and why it
    sometimes mixes them up."
-2. **Point to Fig. 4:** "Darker means a larger contribution. Follow the orientation column: it's darker for the still
+2. **Point to Fig. Q1.2:** "Darker means a larger contribution. Follow the orientation column: it's darker for the still
    postures than for walking. For walking, the strongest single signals measure movement or rotation."
-3. **Point to the top row of Fig. 5:** "The circles are mistakes. Most sitting windows mistaken for standing have y-axis
+3. **Point to the top row of Fig. Q1.3:** "The circles are mistakes. Most sitting windows mistaken for standing have y-axis
    values that also occur in standing. The exception is 15 windows, all from subject 10."
 4. **Point to `body_acc_mag__std` (row 2, right; row 3, left):** "Walking downstairs usually varies more. When it
    varies less, it can look like walking or walking upstairs."
@@ -73,9 +73,9 @@ stable, we trained the forest again with a different random seed and repeated th
 1. **Started with the main model:** a random forest using 489 features from 2.56-second sensor windows. We explained
    its predictions on test subjects it had never seen.
 2. **Found what separates the activities:** we calculated SHAP values for 300 test windows and added them up by signal
-   (Fig. 4).
+   (Fig. Q1.2).
 3. **Looked at the mistakes:** we took the three most-confused pairs, found the features that best separate each pair
-   for the model, and compared their values (Fig. 5).
+   for the model, and compared their values (Fig. Q1.3).
 4. **Checked the result:** we repeated the SHAP analysis on a forest trained with seed 43.
 
 ## How SHAP works
@@ -90,7 +90,7 @@ trees. Many of our features are near-copies, so SHAP splits the credit between t
 **by group**, then take the absolute value and average over the windows. Because we add first, positive and negative
 contributions within a group can cancel out.
 
-## How to read Fig. 4
+## How to read Fig. Q1.2
 
 - **Rows** are activities, **columns** are signals, and **darker** means a larger average contribution.
 - It shows the **size** of the contribution, not whether it raises or lowers the probability.
@@ -100,7 +100,7 @@ contributions within a group can cancel out.
 - **Tilt isn't everything:** the strongest single signal for standing is total acceleration magnitude (0.059), which
   doesn't measure the direction of tilt.
 
-## How to read Fig. 5
+## How to read Fig. Q1.3
 
 Each row is a confused pair, and each column is one of its top three features. To rank them, we took the difference
 between each feature's SHAP values for the two activities, then averaged its absolute size over all test windows of
@@ -127,7 +127,7 @@ compares two rankings, where 1 means the same order. The high values show that t
 For sitting/standing, only one of the top three features stayed the same. The new ones still measure the y-axis
 gravity level, so near-copies swapped places. **The broader pattern is more reliable than the exact feature order.**
 This is a sensitivity test, not a second method: both runs use TreeSHAP, so it can't prove that SHAP is right. It also
-doesn't retest the overlap in Fig. 5.
+doesn't retest the overlap in Fig. Q1.3.
 
 ## What we can't claim
 
