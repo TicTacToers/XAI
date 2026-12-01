@@ -7,7 +7,18 @@ sitting, standing, laying) from smartphone sensor data (UCI Human Activity Recog
 - Design choices and why: [docs/DECISIONS.md](docs/DECISIONS.md)
 - Code interface for the team: [docs/FOUNDATION.md](docs/FOUNDATION.md)
 
+## Members
+Group 23, Explainable AI (ML755N), HT2026: Joey Fibrich, Martijn Engel, Arwin Falah Kohan, Pablo Legide Vidal.
+
+## Dataset
+UCI Human Activity Recognition Using Smartphones (Anguita et al., 2013; UCI dataset 240, licence CC BY 4.0).
+30 volunteers with a smartphone at the waist; 2.56-s windows (128 samples at 50 Hz) of 9 signals (body and total
+acceleration, angular velocity, x/y/z); 6 activities. Official split by person: 21 train subjects (7,352 windows),
+9 test subjects (2,947 windows). The data is downloaded by the code (`src/data.py`).
+
 ## Results (test set: 9 subjects not seen in training)
+_To be replaced by the numbers of the official fresh Colab run._
+
 | Model | Accuracy | Macro-F1 |
 |---|---|---|
 | Most frequent class (baseline) | 0.1822 | 0.0514 |
@@ -65,3 +76,25 @@ rebuild everything.
 
 On macOS the logistic regression prints `divide by zero encountered in matmul` warnings. They come
 from Apple's maths library and do not affect the results.
+
+## Contribution statement
+_TODO: who did what, agreed and signed by all members (brief, section 8)._
+
+| Member | Contribution |
+|---|---|
+| Joey Fibrich | _TODO_ |
+| Martijn Engel | _TODO_ |
+| Arwin Falah Kohan | _TODO_ |
+| Pablo Legide Vidal | _TODO_ |
+
+Agreed and signed by: _TODO (all four members, with date)._
+
+## AI-use statement
+_TODO: which generative-AI tools each member used, for what, and for which parts (brief, section 8)._
+
+| Member | Tools | What for | Parts |
+|---|---|---|---|
+| Joey Fibrich | _TODO_ | _TODO_ | _TODO_ |
+| Martijn Engel | _TODO_ | _TODO_ | _TODO_ |
+| Arwin Falah Kohan | _TODO_ | _TODO_ | _TODO_ |
+| Pablo Legide Vidal | _TODO_ | _TODO_ | _TODO_ |
