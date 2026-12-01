@@ -21,17 +21,17 @@ measurements far from other people's (up to 5.8 standard deviations).
 - *Posture mix-ups (Fig. E4, Tables E4–E5):* the smaller a person's sit–stand tilt gap, the more of their sitting and
   standing windows are wrong (Spearman -0.66, 30 people). Compared with the other 29 people's typical tilts,
   the posture that goes wrong more often lies 2.8° (median) closer to its own posture than to the
-  other one, vs 15.2° for the other people's postures (0 = halfway; Table E4b); a posture's margin and
+  other one, vs 15.2° for the other people's postures (0 = halfway; Table E6); a posture's margin and
   its error rate: Spearman -0.71 (30 people × 2 postures). In their wrong windows the orientation group pushes
   away from the true class (median SHAP on P(true) -0.090, vs
   +0.446 in their correct windows).
-- *Walking mix-ups (Fig. E5, Table E6):* subject 14 (WALK->UP): `total_acc_y__bp_0_1hz` shifted +5.8 SD, position 3.19; subject 6 (UP->DOWN): `body_acc_mag__centroid_freq` shifted +2.1 SD, position 0.60; subject 18 (DOWN->UP): `total_acc_mag__embedding_dist` shifted +3.0 SD, position 1.35.
+- *Walking mix-ups (Fig. E5, Table E7):* subject 14 (WALK->UP): `total_acc_y__bp_0_1hz` shifted +5.8 SD, position 3.19; subject 6 (UP->DOWN): `body_acc_mag__centroid_freq` shifted +2.1 SD, position 0.60; subject 18 (DOWN->UP): `total_acc_mag__embedding_dist` shifted +3.0 SD, position 1.35.
 - *Settings:* random forest recipe of `rf_main` ({'max_features': 'sqrt', 'min_samples_leaf': 3}, 500 trees, seed 42) trained 5 times;
   shap 0.49.1 `TreeExplainer` (tree_path_dependent) on 1800 profile windows (10 per
   person and activity, seed 42) plus all 669 wrong windows; hard = accuracy ≤ 25th percentile.
 
 **Check.**
-- *The model of Q1–Q3 (Table E7):* `rf_main` on the 9 official test subjects ranks them by accuracy like the
+- *The model of Q1–Q3 (Table E8):* `rf_main` on the 9 official test subjects ranks them by accuracy like the
   cross-validation (Spearman 0.95) and gives each person the same explanation profile (median ρ
   0.98). Its SITTING→STANDING errors cluster in subjects [2, 10, 9]
   (82%), as reported in Q2.
