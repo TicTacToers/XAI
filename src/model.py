@@ -10,7 +10,7 @@ from sklearn.model_selection import GridSearchCV, GroupKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .config import CACHE_DIR, LABEL_NAMES, LABELS, N_JOBS, SEED
+from .config import CACHE_DIR, CHECK_SEED, LABEL_NAMES, LABELS, N_JOBS, SEED
 from .data import load
 from .features import get_features
 from .provided import get_provided
@@ -67,13 +67,31 @@ def train_baselines(F, y, force=False):
     return models
 
 
+def train_main_check(F, y, params, seed=CHECK_SEED, force=False):
+    """The main RF retrained with the check seed (D11): same data and settings, only random_state differs.
+
+    Cached, so the robustness checks of Q1, the Q2 check and Q3 share one forest instead of training
+    their own copy.
+    """
+    path = CACHE_DIR / f"model_main_seed{seed}.joblib"
+    if path.exists() and not force:
+        return joblib.load(path)
+    model = make_rf(**params).set_params(random_state=seed).fit(F, y)
+    joblib.dump(model, path, compress=3)
+    return model
+
+
 def get_models(force=False):
-    """Train (or load) all four models: most_frequent, logreg, rf_main, rf_provided."""
+    """Train (or load) all models: most_frequent, logreg, rf_main, rf_provided, and rf_main_seed43
+    (the main RF retrained with the check seed, for the robustness checks)."""
     _, y, subject = load("train")
     F = get_features("train")
     main = train_main(F, y, subject, force)
-    provided = train_provided(get_provided("train"), y, main.tuning_["best_params"], force)
-    return {**train_baselines(F, y, force), "rf_main": main, "rf_provided": provided}
+    params = main.tuning_["best_params"]
+    provided = train_provided(get_provided("train"), y, params, force)
+    check = train_main_check(F, y, params, force=force)
+    return {**train_baselines(F, y, force), "rf_main": main, "rf_provided": provided,
+            f"rf_main_seed{CHECK_SEED}": check}
 
 
 def cv_main(F, y, groups, params, force=False):

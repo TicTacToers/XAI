@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 SEED = 42
+CHECK_SEED = 43   # second seed, only for robustness checks (D11)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"                     # downloaded zip + extracted dataset

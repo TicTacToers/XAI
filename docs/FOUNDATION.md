@@ -54,6 +54,7 @@ models = get_models()   # trains once, then loads from cache/
 | `most_frequent` | most-frequent-class baseline | `get_features` |
 | `logreg` | StandardScaler + LogisticRegression | `get_features` |
 | `rf_main` | RandomForest, 500 trees, `max_features="sqrt"`, `min_samples_leaf=3` | `get_features` |
+| `rf_main_seed43` | `rf_main` retrained with seed 43 (same data and settings); shared by the checks of Q1, the Q2 check and Q3 | `get_features` |
 | `rf_provided` | same random forest | `get_provided` |
 
 All models predict labels 1–6 and have `predict_proba`.
