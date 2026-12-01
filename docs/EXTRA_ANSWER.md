@@ -35,14 +35,12 @@ measurements far from other people's (up to 5.8 standard deviations).
   cross-validation (Spearman 0.95) and gives each person the same explanation profile (median ρ
   0.98). Its SITTING→STANDING errors cluster in subjects [2, 10, 9]
   (82%), as reported in Q2.
-- *Another seed:* with forest seed 43 the per-person accuracies correlate at 0.991 and
-  7 of the 8 hardest people are the same.
 
 **Caveat.**
 - *Model, not people:* this explains these forests on 30 people; it says nothing about why people sit or walk
   differently, and we do not know how each person wore the phone.
 - *Sibling forests:* the cross-validation explains 5 forests built with the recipe of `rf_main`, not `rf_main` itself
-  (F1 shows they agree on the 9 test subjects).
+  (section F shows they agree on the 9 test subjects).
 - *Small groups, not a rule:* 8 hard people, 5 and 3 per kind. The worst-quarter cut is arbitrary (subjects 9 and 2
   lie just above it), and per-person profiles rest on 60 windows each.
 - *Tilt is a tendency, not a rule:* subject 25 is posture-hard with a
