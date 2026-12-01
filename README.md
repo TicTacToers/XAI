@@ -17,35 +17,48 @@ sitting, standing, laying) from smartphone sensor data (UCI Human Activity Recog
 
 Cross-validation of the main model on the train subjects (GroupKFold, 5 folds): 0.9192 ± 0.0458.
 
-## Notebooks and figures
-| Part | Notebook | Figures |
-|---|---|---|
-| Data, features, models | `notebooks/00_foundation.ipynb` | 1–2 |
-| Q1 | `notebooks/01_q1.ipynb` | 3–5 |
-| Q2 | `notebooks/02_q2.ipynb` | 9, 10 |
-| Q2 check | `notebooks/02b_q2_check.ipynb` | 11, 12 |
-| Q3 | `notebooks/03_q3.ipynb` | Q3.1–Q3.4 (to be renumbered) |
+## Notebooks, figures and tables
+Each part is its own notebook. Figures and tables carry a prefix per part (M = model, Q1–Q3 = questions,
+E = extra), the same labels as on the poster and in the report; figure files are `figures/fig<label>_<name>.png`.
 
-## Run in Google Colab
-Open a notebook in Colab and choose *Runtime → Run all*. The notebook downloads the data, installs
-what is missing and prints the library versions it uses. If `REPO_URL` in the first code cell is
-empty, set it to this repository's URL.
+| Part | Notebook | Owner | Figures | Tables |
+|---|---|---|---|---|
+| Data, features, models | `notebooks/00_foundation.ipynb` | Martijn | M1–M2 | M1 |
+| Q1 | `notebooks/01_q1.ipynb` | Martijn | Q1.1–Q1.3 | Q1.1–Q1.2 |
+| Q2 | `notebooks/02_q2.ipynb` | Joey | Q2.1–Q2.2 (panels Q2.2a–d also as separate files) | Q2.1–Q2.7 |
+| Q2 check | `notebooks/02b_q2_check.ipynb` | Arwin | Q2.3–Q2.4 | Q2.8–Q2.11 |
+| Q3 | `notebooks/03_q3.ipynb` | Arwin | Q3.1–Q3.4 | Q3.1–Q3.10 |
+| Extra (B) | `notebooks/04_extra.ipynb` | Pablo | E1–E5 | E1–E8 |
 
-## Run locally (Python 3.12)
+## How to run: one command
+`run_all.py` runs the six notebooks in order (00 → 04), each in a fresh Python session, saves their outputs
+into the notebooks and prints the run time of each. `--fresh` first deletes `cache/`, so everything is
+recomputed; the official numbers come from one such run.
+
+**Google Colab** (fresh runtime, CPU is enough; a GPU does not help, nothing uses it):
+```
+!git clone -q https://github.com/TicTacToers/XAI.git
+%cd XAI
+!python run_all.py --fresh
+```
+The notebooks download the data, install aeon, shap and lime (without dependencies, so Colab does not
+restart) and print the library versions they use. A single notebook can also be opened in Colab and run with
+*Runtime → Run all*.
+
+**Locally (Python 3.12):**
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .\.venv\Scripts\activate
 pip install -r requirements.txt
-pip install -q --no-deps aeon==1.6.0 deprecated==3.0.0
+pip install -q --no-deps aeon==1.6.0 deprecated==3.0.0 lime==0.2.0.1
 pytest -q tests
-jupyter nbconvert --to notebook --execute --inplace notebooks/00_foundation.ipynb
+python run_all.py --fresh
 ```
 
 ## Run time
-Measured locally with 2 CPU threads: notebook 00 takes 134 s from an empty cache, and notebook 01
-takes 94 s after notebook 00 has run. Notebook 02 takes about 115 s after notebook 00 has run
-(measured on a Linux machine with 2 CPU threads). Colab's free CPU is slower. With the cache in place, a re-run
-takes seconds.
+_To be replaced by the times of the official fresh Colab run._ A local test from an empty cache, limited to
+2 CPU cores, took 32.5 min: 00 6.7 · 01 4.9 · 02 2.8 · 02b 3.9 · 03 4.9 · 04 9.4 min. With the cache in
+place, a re-run takes a few minutes.
 
 `data/` and `cache/` are created on the first run and are not in the repository. Delete `cache/` to
 rebuild everything.
