@@ -7,7 +7,7 @@ when sensor values look alike: similar tilt (sitting/standing) or less varied mo
 
 ### What separates them?
 
-![Fig. Q1.2: heatmap of the average SHAP contribution of each signal group to each activity](../figures/figQ1_2_shap_class_by_signal.png)
+![Fig. Q1.2: heatmap of the average SHAP contribution of each signal group to each activity](../../figures/figQ1_2_shap_class_by_signal.png)
 
 *Fig. Q1.2 · Darker = larger contribution (size, not direction)*
 
@@ -16,7 +16,7 @@ when sensor values look alike: similar tilt (sitting/standing) or less varied mo
 
 ### Why are some confused?
 
-![Fig. Q1.3: distributions of the top three features for the three most-confused pairs of activities](../figures/figQ1_3_confused_pairs.png)
+![Fig. Q1.3: distributions of the top three features for the three most-confused pairs of activities](../../figures/figQ1_3_confused_pairs.png)
 
 *Fig. Q1.3 · Shapes = true class; circles = mix-ups*
 
