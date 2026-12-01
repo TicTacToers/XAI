@@ -26,8 +26,6 @@ _To be replaced by the numbers of the official fresh Colab run._
 | Random forest, our features (main model) | 0.9237 | 0.9230 |
 | Random forest, the 561 provided features | 0.9257 | 0.9236 |
 
-Cross-validation of the main model on the train subjects (GroupKFold, 5 folds): 0.9192 ± 0.0458.
-
 ## Notebooks, figures and tables
 Each part is its own notebook. Figures and tables carry a prefix per part (M = model, Q1–Q3 = questions,
 E = extra), the same labels as on the poster and in the report; figure files are `figures/fig<label>_<name>.png`.

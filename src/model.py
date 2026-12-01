@@ -6,7 +6,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
-from sklearn.model_selection import GridSearchCV, GroupKFold, cross_val_score
+from sklearn.model_selection import GridSearchCV, GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -92,17 +92,6 @@ def get_models(force=False):
     check = train_main_check(F, y, params, force=force)
     return {**train_baselines(F, y, force), "rf_main": main, "rf_provided": provided,
             f"rf_main_seed{CHECK_SEED}": check}
-
-
-def cv_main(F, y, groups, params, force=False):
-    """GroupKFold(5) accuracy of the 500-tree main RF: {'scores', 'mean', 'std'}. Cached."""
-    path = CACHE_DIR / "cv_main.joblib"
-    if path.exists() and not force:
-        return joblib.load(path)
-    scores = cross_val_score(make_rf(**params), F, y, groups=groups, cv=CV, scoring="accuracy")
-    result = {"scores": scores, "mean": scores.mean(), "std": scores.std()}
-    joblib.dump(result, path)
-    return result
 
 
 def evaluate(model, F, y):
