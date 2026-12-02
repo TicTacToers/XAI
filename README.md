@@ -17,14 +17,14 @@ acceleration, angular velocity, x/y/z); 6 activities. Official split by person: 
 9 test subjects (2,947 windows). The data is downloaded by the code (`src/data.py`).
 
 ## Results (test set: 9 subjects not seen in training)
-_To be replaced by the numbers of the official fresh Colab run._
+From the official fresh run in Google Colab (2 Dec 2026), Table M1 in `notebooks/00_foundation.ipynb`.
 
 | Model | Accuracy | Macro-F1 |
 |---|---|---|
 | Most frequent class (baseline) | 0.1822 | 0.0514 |
 | Logistic regression (baseline) | 0.9464 | 0.9464 |
-| Random forest, our features (main model) | 0.9237 | 0.9230 |
-| Random forest, the 561 provided features | 0.9257 | 0.9236 |
+| Random forest, our features (main model) | 0.9240 | 0.9233 |
+| Random forest, the 561 provided features | 0.9253 | 0.9233 |
 
 ## Notebooks, figures and tables
 Each part is its own notebook. Figures and tables carry a prefix per part (M = model, Q1–Q3 = questions,
@@ -54,6 +54,10 @@ The notebooks download the data, install aeon, shap and lime (without dependenci
 restart) and print the library versions they use. A single notebook can also be opened in Colab and run with
 *Runtime → Run all*.
 
+Note for Colab: each notebook imports the code from its own clone in `/content/Group_23`, so the figures and
+the generated answers of a Colab run are written to `/content/Group_23/figures` and `/content/Group_23/docs`.
+The executed notebooks, with all outputs, are in `/content/XAI/notebooks`.
+
 **Locally (Python 3.12):**
 ```bash
 python3.12 -m venv .venv
@@ -65,9 +69,19 @@ python run_all.py --fresh
 ```
 
 ## Run time
-_To be replaced by the times of the official fresh Colab run._ A local test from an empty cache, limited to
-2 CPU cores, took 32.5 min: 00 6.7 · 01 4.9 · 02 2.8 · 02b 3.9 · 03 4.9 · 04 9.4 min. With the cache in
-place, a re-run takes a few minutes.
+Official fresh run (free Google Colab CPU runtime, 2 Dec 2026, `python run_all.py --fresh`, code as on `main`
+at commit fbb6513): **39.4 min** in total, the sum of each notebook's own "Total run time" line:
+00 8.4 · 01 7.5 · 02 4.9 · 02b 5.7 · 03 4.4 · 04 8.5 min.
+
+This is more than the brief's guideline of about 15 min. The time goes into the analyses themselves:
+- training and tuning the models (00: 6.7 min);
+- SHAP for all test windows of the three confused pairs, and its seed-43 check (01: 3.4 + 3.3 min);
+- the counterfactual search (02: 2.9 min);
+- LIME and the counterfactuals with half the donors (02b: 2.6 + 1.8 min);
+- drop-group-and-retrain (03: 2.2 min);
+- the cross-validation by person and its SHAP values (04: 5.0 + 2.8 min).
+
+Slow steps are cached in `cache/`, so with the cache in place a re-run takes a few minutes.
 
 `data/` and `cache/` are created on the first run and are not in the repository. Delete `cache/` to
 rebuild everything.
