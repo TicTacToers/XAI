@@ -54,9 +54,9 @@ The notebooks download the data, install aeon, shap and lime (without dependenci
 restart) and print the library versions they use. A single notebook can also be opened in Colab and run with
 *Runtime → Run all*.
 
-Note for Colab: each notebook imports the code from its own clone in `/content/Group_23`, so the figures and
-the generated answers of a Colab run are written to `/content/Group_23/figures` and `/content/Group_23/docs`.
-The executed notebooks, with all outputs, are in `/content/XAI/notebooks`.
+With these commands everything stays in `/content/XAI`: the executed notebooks in `notebooks/`, the figures in
+`figures/` and the generated answers in `docs/`. A notebook opened on its own in Colab has no repository around
+it, so it first clones one into `/content/Group_23` and writes its figures there.
 
 **Locally (Python 3.12):**
 ```bash
