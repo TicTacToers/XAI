@@ -37,7 +37,7 @@ E = extra), the same labels as on the poster and in the report; figure files are
 | Q2 | `notebooks/02_q2.ipynb` | Joey | Q2.1–Q2.2 (panels Q2.2a–d also as separate files) | Q2.1–Q2.7 |
 | Q2 check | `notebooks/02b_q2_check.ipynb` | Arwin | Q2.3–Q2.4 | Q2.8–Q2.11 |
 | Q3 | `notebooks/03_q3.ipynb` | Arwin | Q3.1–Q3.4 | Q3.1–Q3.9 |
-| Extra (B) | `notebooks/04_extra.ipynb` | Pablo | E1–E5 | E1–E8 |
+| Extra (B) | `notebooks/04_extra.ipynb` | Pablo | E1–E3 (panel E3a also as a separate file) | E1–E6 |
 
 ## How to run: one command
 `run_all.py` runs the six notebooks in order (00 → 04), each in a fresh Python session, saves their outputs
