@@ -70,7 +70,7 @@ def train_baselines(F, y, force=False):
 def train_main_check(F, y, params, seed=CHECK_SEED, force=False):
     """The main RF retrained with the check seed (D11): same data and settings, only random_state differs.
 
-    Cached, so the robustness checks of Q1, the Q2 check and Q3 share one forest instead of training
+    Cached, so the robustness checks of Q1 and the Q2 check share one forest instead of training
     their own copy.
     """
     path = CACHE_DIR / f"model_main_seed{seed}.joblib"

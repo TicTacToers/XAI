@@ -152,9 +152,10 @@ windows as Q1. Both models output probabilities for the same classes, so their S
 we also report each group's share of the model's total.
 
 **D35. Checks.** (1) Grouped permutation importance: all columns of a group shuffled with one shared permutation,
-all test windows, 10 shuffles, drop in accuracy and per-class recall. (2) Both forests retrained with seed 43 and a
-new SHAP sample. (3) Our `total_acc_x/y/z` and `total_acc_mag` as separate groups. (4) Drop-group-and-retrain and
-only-group, with 100-tree forests as in the tuning (D8), to save time.
+all test windows, 10 shuffles, drop in accuracy and per-class recall. (2) Our `total_acc_x/y/z` and `total_acc_mag`
+as separate groups. (3) Drop-group-and-retrain and only-group, with 100-tree forests as in the tuning (D8), to save
+time. A seed-43 check (both forests retrained, new SHAP sample) gave the same ranking in every case and was cut to save
+run time (brief C1).
 
 **D36. Redundancy demo.** Four near-identical x-tilt features per feature set, shuffled one at a time vs together,
 show why single-feature importances can't be compared between the sets.
