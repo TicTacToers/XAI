@@ -89,24 +89,36 @@ rebuild everything.
 On macOS the logistic regression prints `divide by zero encountered in matmul` warnings. They come
 from Apple's maths library and do not affect the results.
 
+## Changes after the poster session
+After explaining our project during the poster session, we only discussed speeding up the code to bring the
+runtime closer to the 15-minute limit. However, after trying to do so, we found that this lower runtime could only
+be achieved by assuming a loss of accuracy, so we decided to leave the version from the poster session as
+previously approved by Gonzalo.
+
+We also discussed adding a method other than SHAP as one of the checks, for which we already had LIME values in
+the Q2 check, and Q3 checks SHAP with grouped permutation importance and retraining without each group, neither of
+which uses SHAP.
+
 ## Contribution statement
-_TODO: who did what, agreed and signed by all members (brief, section 8)._
+All group members were tasked with developing the solution to one of the questions of the project. After
+presenting the solution to each question, we analysed them together and suggested possible changes or
+improvements. Finally, we discussed the results and proposed the limitations for each section, then filled the
+poster and report sections corresponding to the question each of us worked on.
 
-| Member | Contribution |
-|---|---|
-| Joey Fibrich | _TODO_ |
-| Martijn Engel | _TODO_ |
-| Arwin Falah Kohan | _TODO_ |
-| Pablo Legide Vidal | _TODO_ |
+Question distribution: Joey Fibrich: Q2. Arwin Falah Kohan: Q3 and Q2 check. Martijn Engel: data, baseline and
+Q1.
+Pablo Legide Vidal: Extra.
 
-Agreed and signed by: _TODO (all four members, with date)._
+All four members have read this statement and agree with it.
+
+*Signed:* Joey Fibrich, Martijn Engel, Arwin Falah Kohan and Pablo Legide Vidal, 11 December 2026.
 
 ## AI-use statement
-_TODO: which generative-AI tools each member used, for what, and for which parts (brief, section 8)._
+Claude (Anthropic) was used as a coding assistant to implement the experiments and figure plots. It was also used
+to synthesise findings from the papers and to understand how the methods taught in class could be applied to our
+problem's data.
 
-| Member | Tools | What for | Parts |
-|---|---|---|---|
-| Joey Fibrich | _TODO_ | _TODO_ | _TODO_ |
-| Martijn Engel | _TODO_ | _TODO_ | _TODO_ |
-| Arwin Falah Kohan | _TODO_ | _TODO_ | _TODO_ |
-| Pablo Legide Vidal | _TODO_ | _TODO_ | _TODO_ |
+Grammarly (Superhuman) was also used to help with the correct wording of the report and poster.
+
+The decision of which methods to use and why, as well as the analysis of their results and the basis for the text
+in the report, are our own.
