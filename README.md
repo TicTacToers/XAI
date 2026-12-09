@@ -17,7 +17,7 @@ acceleration, angular velocity, x/y/z); 6 activities. Official split by person: 
 9 test subjects (2,947 windows). The data is downloaded by the code (`src/data.py`).
 
 ## Results (test set: 9 subjects not seen in training)
-From the official fresh run in Google Colab (2 Dec 2026), Table M1 in `notebooks/00_foundation.ipynb`.
+From the official fresh run in Google Colab (9 Dec 2026), Table M1 in `notebooks/00_foundation.ipynb`.
 
 | Model | Accuracy | Macro-F1 |
 |---|---|---|
@@ -69,17 +69,20 @@ python run_all.py --fresh
 ```
 
 ## Run time
-Official fresh run (free Google Colab CPU runtime, 2 Dec 2026, `python run_all.py --fresh`, code as on `main`
-at commit fbb6513): **39.4 min** in total, the sum of each notebook's own "Total run time" line:
-00 8.4 · 01 7.5 · 02 4.9 · 02b 5.7 · 03 4.4 · 04 8.5 min.
+Official fresh run (free Google Colab CPU runtime, 9 Dec 2026, `python run_all.py --fresh`, code as on `main`
+at commit 86ac5d2): **33.0 min** in total, the sum of each notebook's own "Total run time" line
+(33.7 min as measured by `run_all.py`, which includes starting each notebook):
+00 7.0 · 01 6.2 · 02 4.0 · 02b 4.3 · 03 3.8 · 04 7.5 min.
+An earlier fresh Colab run (2 Dec 2026, commit fbb6513, used for the poster; 39.4 min) gave exactly the same
+numbers, tables and figures.
 
 This is more than the brief's guideline of about 15 min. The time goes into the analyses themselves:
-- training and tuning the models (00: 6.7 min);
-- SHAP for all test windows of the three confused pairs, and its seed-43 check (01: 3.4 + 3.3 min);
-- the counterfactual search (02: 2.9 min);
-- LIME and the counterfactuals with half the donors (02b: 2.6 + 1.8 min);
-- drop-group-and-retrain (03: 2.2 min);
-- the cross-validation by person and its SHAP values (04: 5.0 + 2.8 min).
+- training and tuning the models (00: 5.7 min);
+- SHAP for all test windows of the three confused pairs, and its seed-43 check (01: 2.8 + 2.7 min);
+- the counterfactual search (02: 2.4 min);
+- LIME and the counterfactuals with half the donors (02b: 1.9 + 1.4 min);
+- drop-group-and-retrain (03: 2.0 min);
+- the cross-validation by person and its SHAP values (04: 4.4 + 2.5 min).
 
 Slow steps are cached in `cache/`, so with the cache in place a re-run takes a few minutes.
 
